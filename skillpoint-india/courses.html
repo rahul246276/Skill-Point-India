@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses - SkillPoint India</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .courses-page {
+            padding: 3rem 0;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--gray-color);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .courses-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.5rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-color);
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-select {
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            background: var(--white);
+            font-family: 'Poppins', sans-serif;
+            min-width: 150px;
+        }
+        
+        .all-courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .course-card-large {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .course-card-large:hover {
+            transform: translateY(-5px);
+        }
+        
+        .course-header {
+            padding: 1.5rem 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .course-category {
+            background: var(--light-color);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+        
+        .course-image-large {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .course-image-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .course-content-large {
+            padding: 1.5rem;
+        }
+        
+        .course-content-large h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .course-price-large {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+        
+        .course-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .course-features li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .course-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .btn-enroll-large {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .btn-enroll-large:hover {
+            background: #1e4ae9;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+        
+        .page-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius);
+            background: var(--white);
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #ddd;
+            transition: all 0.3s;
+        }
+        
+        .page-link.active,
+        .page-link:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+        
+        .page-link.prev,
+        .page-link.next {
+            width: auto;
+            padding: 0 1rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 0;
+            color: var(--gray-color);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .courses-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+            
+            .filter-controls {
+                justify-content: center;
+            }
+            
+            .all-courses-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SkillPoint</span>India
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="courses.html" class="active">Courses</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#" class="btn-enroll">Enroll Now</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Explore All Courses</h1>
+            <p>Browse through 50+ industry-relevant courses. Filter by category, duration, or price to find your perfect match.</p>
+        </div>
+    </section>
+
+    <!-- Courses Content -->
+    <section class="courses-page">
+        <div class="container">
+            <div class="courses-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="courseSearch" placeholder="Search courses...">
+                </div>
+                
+                <div class="filter-controls">
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="web-dev">Web Development</option>
+                        <option value="digital-marketing">Digital Marketing</option>
+                        <option value="ms-office">MS Office</option>
+                        <option value="english">English Speaking</option>
+                        <option value="accounting">Accounting</option>
+                        <option value="graphic-design">Graphic Design</option>
+                        <option value="data-entry">Data Entry</option>
+                    </select>
+                    
+                    <select class="filter-select" id="durationFilter">
+                        <option value="">All Durations</option>
+                        <option value="1">1 Month</option>
+                        <option value="2">2 Months</option>
+                        <option value="3">3 Months</option>
+                        <option value="4">4+ Months</option>
+                    </select>
+                    
+                    <select class="filter-select" id="priceFilter">
+                        <option value="">All Prices</option>
+                        <option value="0-10000">Under ₹10,000</option>
+                        <option value="10000-20000">₹10,000 - ₹20,000</option>
+                        <option value="20000-30000">₹20,000 - ₹30,000</option>
+                        <option value="30000+">Above ₹30,000</option>
+                    </select>
+                    
+                    <select class="filter-select" id="sortFilter">
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="all-courses-grid" id="coursesContainer">
+                <!-- Course 1 -->
+                <div class="course-card-large" data-category="web-dev" data-duration="4" data-price="35000">
+                    <div class="course-header">
+                        <span class="course-category">Web Development</span>
+                        <div class="course-badge">Bestseller</div>
+                    </div>
+                    <div class="course-image-large">
+                        <img src="images/Full Stack Web Devlopment .jpg" alt="Full Stack Development">
+                    </div>
+                    <div class="course-content-large">
+                        <h3>Full Stack Web Development (MERN)</h3>
+                        <p>Master complete web development with MongoDB, Express, React, and Node.js</p>
+                        
+                        <div class="course-meta">
+                            <span><i class="fas fa-user-graduate"></i> Rajesh Kumar</span>
+                            <span><i class="far fa-clock"></i> 4 Months</span>
+                            <span><i class="fas fa-users"></i> 1250 students</span>
+                        </div>
+                        
+                        <div class="course-price-large">₹35,000</div>
+                        
+                        <ul class="course-features">
+                            <li>5 Real Projects</li>
+                            <li>100% Placement Assistance</li>
+                            <li>Certification Included</li>
+                            <li>Lifetime Access</li>
+                        </ul>
+                        
+                        <a href="#" class="btn-enroll-large">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <!-- Course 2 -->
+                <div class="course-card-large" data-category="digital-marketing" data-duration="2" data-price="18000">
+                    <div class="course-header">
+                        <span class="course-category">Digital Marketing</span>
+                        <div class="course-badge">Popular</div>
+                    </div>
+                    <div class="course-image-large">
+                        <img src="images/Degital Markeating Course .jpg" alt="Digital Marketing">
+                    </div>
+                    <div class="course-content-large">
+                        <h3>Digital Marketing Mastery</h3>
+                        <p>Complete digital marketing course with SEO, Social Media, and Google Ads</p>
+                        
+                        <div class="course-meta">
+                            <span><i class="fas fa-user-graduate"></i> Neha Sharma</span>
+                            <span><i class="far fa-clock"></i> 2 Months</span>
+                            <span><i class="fas fa-users"></i> 980 students</span>
+                        </div>
+                        
+                        <div class="course-price-large">₹18,000</div>
+                        
+                        <ul class="course-features">
+                            <li>Google Certification</li>
+                            <li>Live Projects</li>
+                            <li>Internship Opportunity</li>
+                            <li>Tools Access</li>
+                        </ul>
+                        
+                        <a href="#" class="btn-enroll-large">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <!-- Course 3 -->
+                <div class="course-card-large" data-category="accounting" data-duration="2" data-price="15000">
+                    <div class="course-header">
+                        <span class="course-category">Accounting</span>
+                        <div class="course-badge">Certified</div>
+                    </div>
+                    <div class="course-image-large">
+                        <img src="images/Tally Prime With Gst .jpg" alt="Tally with GST">
+                    </div>
+                    <div class="course-content-large">
+                        <h3>Tally Prime with GST</h3>
+                        <p>Complete accounting software training with GST filing and taxation</p>
+                        
+                        <div class="course-meta">
+                            <span><i class="fas fa-user-graduate"></i> Vikram Singh</span>
+                            <span><i class="far fa-clock"></i> 2 Months</span>
+                            <span><i class="fas fa-users"></i> 1560 students</span>
+                        </div>
+                        
+                        <div class="course-price-large">₹15,000</div>
+                        
+                        <ul class="course-features">
+                            <li>Tally Certification</li>
+                            <li>GST Filing Training</li>
+                            <li>Job Placement</li>
+                            <li>Practical Sessions</li>
+                        </ul>
+                        
+                        <a href="#" class="btn-enroll-large">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <!-- Course 4 -->
+                <div class="course-card-large" data-category="english" data-duration="1" data-price="12000">
+                    <div class="course-header">
+                        <span class="course-category">English Speaking</span>
+                        <div class="course-badge">New</div>
+                    </div>
+                    <div class="course-image-large">
+                        <img src="images/Advance Spoken English.jpg" alt="Spoken English">
+                    </div>
+                    <div class="course-content-large">
+                        <h3>Advanced Spoken English</h3>
+                        <p>Improve communication skills for interviews and professional environments</p>
+                        
+                        <div class="course-meta">
+                            <span><i class="fas fa-user-graduate"></i> Anjali Mehta</span>
+                            <span><i class="far fa-clock"></i> 1 Month</span>
+                            <span><i class="fas fa-users"></i> 890 students</span>
+                        </div>
+                        
+                        <div class="course-price-large">₹12,000</div>
+                        
+                        <ul class="course-features">
+                            <li>Personality Development</li>
+                            <li>Interview Preparation</li>
+                            <li>Accent Training</li>
+                            <li>Group Discussions</li>
+                        </ul>
+                        
+                        <a href="#" class="btn-enroll-large">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <!-- Course 5 -->
+                <div class="course-card-large" data-category="graphic-design" data-duration="3" data-price="22000">
+                    <div class="course-header">
+                        <span class="course-category">Graphic Design</span>
+                        <div class="course-badge">Popular</div>
+                    </div>
+                    <div class="course-image-large">
+                        <img src="images/Graphics Desgine .jpg" alt="Graphic Design">
+                    </div>
+                    <div class="course-content-large">
+                        <h3>Graphic Design & UI/UX</h3>
+                        <p>Master Photoshop, Illustrator, Figma and design principles</p>
+                        
+                        <div class="course-meta">
+                            <span><i class="fas fa-user-graduate"></i> Ravi Verma</span>
+                            <span><i class="far fa-clock"></i> 3 Months</span>
+                            <span><i class="fas fa-users"></i> 750 students</span>
+                        </div>
+                        
+                        <div class="course-price-large">₹22,000</div>
+                        
+                        <ul class="course-features">
+                            <li>Adobe Certified</li>
+                            <li>Portfolio Building</li>
+                            <li>Freelance Training</li>
+                            <li>Design Tools</li>
+                        </ul>
+                        
+                        <a href="#" class="btn-enroll-large">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <!-- Course 6 -->
+                <div class="course-card-large" data-category="ms-office" data-duration="1" data-price="8000">
+                    <div class="course-header">
+                        <span class="course-category">MS Office</span>
+                        <div class="course-badge">Basic</div>
+                    </div>
+                    <div class="course-image-large">
+                        <img src="images/Advance Excel And Power Point .jpg" alt="MS Office">
+                    </div>
+                    <div class="course-content-large">
+                        <h3>Advanced Excel & PowerPoint</h3>
+                        <p>Master Excel formulas, charts, and professional presentation skills</p>
+                        
+                        <div class="course-meta">
+                            <span><i class="fas fa-user-graduate"></i> Sanjay Patel</span>
+                            <span><i class="far fa-clock"></i> 1 Month</span>
+                            <span><i class="fas fa-users"></i> 2100 students</span>
+                        </div>
+                        
+                        <div class="course-price-large">₹8,000</div>
+                        
+                        <ul class="course-features">
+                            <li>Excel Formulas</li>
+                            <li>Data Analysis</li>
+                            <li>Professional Slides</li>
+                            <li>Certificate</li>
+                        </ul>
+                        
+                        <a href="#" class="btn-enroll-large">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Empty State (hidden by default) -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No courses found</h3>
+                <p>Try adjusting your filters or search terms</p>
+                <button class="btn-primary" onclick="resetFilters()">Reset Filters</button>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="page-link prev">Previous</a>
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link">4</a>
+                <a href="#" class="page-link next">Next</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SkillPoint</span>India
+                    </a>
+                    <p>Empowering Indian youth with job-ready skills since 2015. Quality education with practical training.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">All Courses</a></li>
+                        <li><a href="portfolio.html">Our Trainers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Popular Courses</h3>
+                    <ul>
+                        <li><a href="#">Full Stack Development</a></li>
+                        <li><a href="#">Digital Marketing</a></li>
+                        <li><a href="#">Tally with GST</a></li>
+                        <li><a href="#">Spoken English</a></li>
+                        <li><a href="#">Graphic Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123, MG Road, Bangalore, Karnataka - 560001</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@skillpointindia.com</li>
+                        <li><i class="fab fa-whatsapp"></i> +91 98765 43210 (WhatsApp)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SkillPoint India. All rights reserved.</p>
+                <p>Designed and Developed by <a href="https://anrasolutions.com/" target="_blank">Anra Solutions Pvt Ltd</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Course filtering functionality
+        const courseSearch = document.getElementById('courseSearch');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const durationFilter = document.getElementById('durationFilter');
+        const priceFilter = document.getElementById('priceFilter');
+        const sortFilter = document.getElementById('sortFilter');
+        const coursesContainer = document.getElementById('coursesContainer');
+        const emptyState = document.getElementById('emptyState');
+        const courseCards = document.querySelectorAll('.course-card-large');
+        
+        function filterCourses() {
+            const searchTerm = courseSearch.value.toLowerCase();
+            const category = categoryFilter.value;
+            const duration = durationFilter.value;
+            const price = priceFilter.value;
+            const sort = sortFilter.value;
+            
+            let visibleCount = 0;
+            
+            courseCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                const cardCategory = card.dataset.category;
+                const cardDuration = card.dataset.duration;
+                const cardPrice = parseInt(card.dataset.price);
+                
+                // Check search term
+                const matchesSearch = !searchTerm || 
+                    title.includes(searchTerm) || 
+                    description.includes(searchTerm);
+                
+                // Check category
+                const matchesCategory = !category || cardCategory === category;
+                
+                // Check duration
+                const matchesDuration = !duration || cardDuration === duration;
+                
+                // Check price
+                let matchesPrice = true;
+                if (price) {
+                    if (price === '0-10000') {
+                        matchesPrice = cardPrice <= 10000;
+                    } else if (price === '10000-20000') {
+                        matchesPrice = cardPrice >= 10000 && cardPrice <= 20000;
+                    } else if (price === '20000-30000') {
+                        matchesPrice = cardPrice >= 20000 && cardPrice <= 30000;
+                    } else if (price === '30000+') {
+                        matchesPrice = cardPrice > 30000;
+                    }
+                }
+                
+                // Show/hide based on filters
+                if (matchesSearch && matchesCategory && matchesDuration && matchesPrice) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Show empty state if no courses match
+            if (visibleCount === 0) {
+                emptyState.style.display = 'block';
+                coursesContainer.style.display = 'none';
+            } else {
+                emptyState.style.display = 'none';
+                coursesContainer.style.display = 'grid';
+            }
+            
+            // Sort courses
+            sortCourses(sort);
+        }
+        
+        function sortCourses(sortBy) {
+            const container = coursesContainer;
+            const cards = Array.from(container.querySelectorAll('.course-card-large'));
+            
+            cards.sort((a, b) => {
+                const aPrice = parseInt(a.dataset.price);
+                const bPrice = parseInt(b.dataset.price);
+                
+                switch(sortBy) {
+                    case 'price-low':
+                        return aPrice - bPrice;
+                    case 'price-high':
+                        return bPrice - aPrice;
+                    case 'newest':
+                        // For demo, we'll randomize
+                        return Math.random() - 0.5;
+                    default: // popular
+                        return 0; // Keep original order
+                }
+            });
+            
+            // Reorder DOM
+            cards.forEach(card => container.appendChild(card));
+        }
+        
+        function resetFilters() {
+            courseSearch.value = '';
+            categoryFilter.value = '';
+            durationFilter.value = '';
+            priceFilter.value = '';
+            sortFilter.value = 'popular';
+            filterCourses();
+        }
+        
+        // Add event listeners
+        courseSearch.addEventListener('input', filterCourses);
+        categoryFilter.addEventListener('change', filterCourses);
+        durationFilter.addEventListener('change', filterCourses);
+        priceFilter.addEventListener('change', filterCourses);
+        sortFilter.addEventListener('change', filterCourses);
+        
+        // Initialize
+        filterCourses();
+    </script>
+</body>
+</html>

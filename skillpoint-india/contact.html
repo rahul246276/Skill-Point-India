@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SkillPoint India | Education & Skill Training</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Contact Page Specific Styles */
+        .contact-hero {
+            background: linear-gradient(135deg, rgba(46, 91, 255, 0.95), rgba(30, 74, 233, 0.9)), url('images/contact-hero.jpg') center/cover;
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.3;
+        }
+        
+        .contact-hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .contact-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        .contact-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .contact-stat {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .contact-stat:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-stat i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .contact-stat h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .contact-stat p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+        
+        /* Contact Sections */
+        .contact-sections {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 50px;
+        }
+        
+        /* Contact Info Card */
+        .contact-info-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-info-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #2E5BFF, #00C9A7);
+        }
+        
+        .section-title {
+            color: #2D3748;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #2E5BFF, #00C9A7);
+            border-radius: 2px;
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            background: #F7FAFC;
+            border-radius: 15px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        
+        .contact-detail:hover {
+            border-color: #2E5BFF;
+            transform: translateX(10px);
+            background: white;
+            box-shadow: 0 10px 20px rgba(46, 91, 255, 0.1);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2E5BFF, #1e4ae9);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-detail:nth-child(2) .contact-icon {
+            background: linear-gradient(135deg, #00C9A7, #00a88a);
+        }
+        
+        .contact-detail:nth-child(3) .contact-icon {
+            background: linear-gradient(135deg, #FF6B6B, #ff5252);
+        }
+        
+        .contact-detail:nth-child(4) .contact-icon {
+            background: linear-gradient(135deg, #FFD93D, #ffc107);
+        }
+        
+        .contact-content h4 {
+            color: #2D3748;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-content p {
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 5px;
+        }
+        
+        .contact-content a {
+            color: #2E5BFF;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .contact-content a:hover {
+            color: #1e4ae9;
+            text-decoration: underline;
+        }
+        
+        .quick-contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .quick-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+        
+        .call-btn {
+            background: linear-gradient(135deg, #2E5BFF, #1e4ae9);
+            color: white;
+        }
+        
+        .quick-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Contact Form */
+        .contact-form-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-form-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #00C9A7, #2E5BFF);
+        }
+        
+        .form-header {
+            margin-bottom: 35px;
+        }
+        
+        .form-header h3 {
+            color: #2D3748;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .form-header p {
+            color: #718096;
+            font-size: 1rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #4A5568;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .required {
+            color: #FF6B6B;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #2E5BFF;
+            box-shadow: 0 0 0 3px rgba(46, 91, 255, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: #FF6B6B;
+            background: #FFF5F5;
+        }
+        
+        .error-message {
+            color: #FF6B6B;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        textarea.form-input {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        
+        .select-wrapper {
+            position: relative;
+        }
+        
+        .select-wrapper:after {
+            content: '▼';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #718096;
+            pointer-events: none;
+            font-size: 0.9rem;
+        }
+        
+        select.form-input {
+            appearance: none;
+            padding-right: 50px;
+            cursor: pointer;
+        }
+        
+        .submit-btn-wrapper {
+            grid-column: 1 / -1;
+            margin-top: 10px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #2E5BFF, #1e4ae9);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(46, 91, 255, 0.2);
+            background: linear-gradient(135deg, #1e4ae9, #2E5BFF);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #00C9A7, #00a88a);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+            grid-column: 1 / -1;
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            animation: bounce 1s ease infinite;
+        }
+        
+        .success-message h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .success-message p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            opacity: 0.95;
+        }
+        
+        .reference-id {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            display: inline-block;
+        }
+        
+        .success-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: #00C9A7;
+        }
+        
+        /* Branches Section */
+        .branches-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .branch-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 1px solid #E2E8F0;
+        }
+        
+        .branch-card:hover {
+            transform: translateY(-10px);
+            border-color: #2E5BFF;
+            box-shadow: 0 25px 50px rgba(46, 91, 255, 0.1);
+        }
+        
+        .branch-header {
+            background: linear-gradient(135deg, #2E5BFF, #1e4ae9);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .branch-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .branch-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        .branch-content {
+            padding: 30px;
+        }
+        
+        .branch-info {
+            color: #4A5568;
+            line-height: 1.6;
+        }
+        
+        .branch-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .branch-info i {
+            color: #2E5BFF;
+            margin-top: 3px;
+            flex-shrink: 0;
+            width: 20px;
+        }
+        
+        .branch-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .branch-btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .branch-btn.primary {
+            background: #2E5BFF;
+            color: white;
+        }
+        
+        .branch-btn.secondary {
+            background: #F7FAFC;
+            color: #2E5BFF;
+            border: 2px solid #E2E8F0;
+        }
+        
+        .branch-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Map Section */
+        .map-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+        }
+        
+        .map-container {
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            height: 500px;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            height: 100%;
+            background: linear-gradient(135deg, #2E5BFF, #00C9A7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .map-content {
+            text-align: center;
+            padding: 40px;
+            max-width: 500px;
+        }
+        
+        .map-content h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .map-content p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+        
+        .map-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .map-btn {
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .map-btn.primary {
+            background: white;
+            color: #2E5BFF;
+        }
+        
+        .map-btn.secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .map-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Hours Section */
+        .hours-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .hour-card {
+            background: #F7FAFC;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .hour-card:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .hour-card i {
+            font-size: 2.5rem;
+            color: #2E5BFF;
+            margin-bottom: 20px;
+        }
+        
+        .hour-card h4 {
+            color: #2D3748;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .hour-card p {
+            color: #718096;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .faq-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+        
+        .faq-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-item h4 {
+            color: #2D3748;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .faq-item h4 i {
+            color: #2E5BFF;
+        }
+        
+        .faq-item p {
+            color: #718096;
+            line-height: 1.6;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .contact-grid {
+                gap: 40px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .contact-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .contact-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-contact {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .contact-hero {
+                padding: 100px 0 60px;
+            }
+            
+            .contact-hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .contact-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .contact-stats {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .contact-info-card,
+            .contact-form-card {
+                padding: 40px 30px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .branch-header h3 {
+                font-size: 1.3rem;
+            }
+            
+            .map-content {
+                padding: 30px 20px;
+            }
+            
+            .map-buttons {
+                flex-direction: column;
+            }
+            
+            .success-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-stat h3 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-detail {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+            
+            .branch-actions {
+                flex-direction: column;
+            }
+            
+            .hour-card {
+                padding: 25px 20px;
+            }
+            
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SkillPoint</span>India
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <li><a href="courses.html" class="btn-enroll">Enroll Now</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1>Connect With SkillPoint India</h1>
+            <p>Your journey to success starts with a conversation. Whether you need career guidance, course information, or enrollment assistance, our dedicated team is here to support you every step of the way.</p>
+            
+            <div class="contact-stats">
+                <div class="contact-stat">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7</h3>
+                    <p>Support Available</p>
+                </div>
+                <div class="contact-stat">
+                    <i class="fas fa-clock"></i>
+                    <h3>&lt; 15 min</h3>
+                    <p>Response Time</p>
+                </div>
+                <div class="contact-stat">
+                    <i class="fas fa-users"></i>
+                    <h3>10K+</h3>
+                    <p>Students Helped</p>
+                </div>
+                <div class="contact-stat">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>98%</h3>
+                    <p>Satisfaction Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information & Form -->
+    <section class="contact-sections">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Information Card -->
+                <div class="contact-info-card">
+                    <h2 class="section-title">Get in Touch</h2>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h4>Visit Our Office</h4>
+                                <p><strong>SkillPoint India Pvt. Ltd.</strong></p>
+                                <p>123, MG Road, Brigade Road Junction</p>
+                                <p>Bangalore, Karnataka - 560001, India</p>
+                                <a href="#map-section">
+                                    <i class="fas fa-directions"></i> Get Directions
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h4>Call Us Directly</h4>
+                                <p><strong>Admissions Helpline:</strong> <a href="tel:+919876543210">+91 98765 43210</a></p>
+                                <p><strong>Student Support:</strong> <a href="tel:+919876543211">+91 98765 43211</a></p>
+                                <p><strong>General Enquiries:</strong> <a href="tel:+918012345678">+91 80 1234 5678</a></p>
+                                <p><small><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 8:00 PM | Sun: 10:00 AM - 6:00 PM</small></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h4>Email Us</h4>
+                                <p><strong>Admissions:</strong> <a href="mailto:admissions@skillpointindia.com">admissions@skillpointindia.com</a></p>
+                                <p><strong>Support:</strong> <a href="mailto:support@skillpointindia.com">support@skillpointindia.com</a></p>
+                                <p><strong>Careers:</strong> <a href="mailto:careers@skillpointindia.com">careers@skillpointindia.com</a></p>
+                                <p><small><i class="fas fa-reply"></i> Response within 24 hours</small></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h4>WhatsApp Support</h4>
+                                <p>Get instant responses for course queries and admissions</p>
+                                <a href="https://wa.me/919876543210?text=Hi%20SkillPoint%20India,%20I%20need%20information%20about%20courses" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Chat Now on WhatsApp
+                                </a>
+                                <p><small><i class="fas fa-bolt"></i> Typically replies within 15 minutes</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-contact">
+                        <a href="tel:+919876543210" class="quick-btn call-btn">
+                            <i class="fas fa-phone"></i> Call Now
+                        </a>
+                        <a href="https://wa.me/919876543210" target="_blank" class="quick-btn whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Form Card -->
+                <div class="contact-form-card">
+                    <div class="form-header">
+                        <h3>Send Us a Message</h3>
+                        <p>Fill out the form below and our team will get back to you promptly.</p>
+                    </div>
+                    
+                    <div id="contactFormWrapper">
+                        <form id="contactForm" class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="firstName">
+                                    First Name <span class="required">*</span>
+                                </label>
+                                <input type="text" id="firstName" class="form-input" placeholder="Enter your first name" required>
+                                <div class="error-message" id="firstNameError">Please enter a valid first name (minimum 2 characters)</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="lastName">
+                                    Last Name <span class="required">*</span>
+                                </label>
+                                <input type="text" id="lastName" class="form-input" placeholder="Enter your last name" required>
+                                <div class="error-message" id="lastNameError">Please enter a valid last name (minimum 2 characters)</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="email">
+                                    Email Address <span class="required">*</span>
+                                </label>
+                                <input type="email" id="email" class="form-input" placeholder="Enter your email address" required>
+                                <div class="error-message" id="emailError">Please enter a valid email address</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="phone">
+                                    Phone Number <span class="required">*</span>
+                                </label>
+                                <input type="tel" id="phone" class="form-input" placeholder="Enter your 10-digit phone number" required>
+                                <div class="error-message" id="phoneError">Please enter a valid 10-digit Indian phone number</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="city">
+                                    City <span class="required">*</span>
+                                </label>
+                                <input type="text" id="city" class="form-input" placeholder="Enter your city" required>
+                                <div class="error-message" id="cityError">Please enter your city</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="education">
+                                    Highest Education
+                                </label>
+                                <div class="select-wrapper">
+                                    <select id="education" class="form-input">
+                                        <option value="">Select your education</option>
+                                        <option value="10th">10th Pass</option>
+                                        <option value="12th">12th Pass</option>
+                                        <option value="diploma">Diploma</option>
+                                        <option value="graduate">Graduate</option>
+                                        <option value="post-graduate">Post Graduate</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="interest">
+                                    Course Interest <span class="required">*</span>
+                                </label>
+                                <div class="select-wrapper">
+                                    <select id="interest" class="form-input" required>
+                                        <option value="">Select a course/category</option>
+                                        <option value="web-development">Web Development</option>
+                                        <option value="digital-marketing">Digital Marketing</option>
+                                        <option value="ms-office">MS Office & Advanced Excel</option>
+                                        <option value="english-speaking">English Speaking & Communication</option>
+                                        <option value="accounting-tally">Accounting & Tally with GST</option>
+                                        <option value="graphic-design">Graphic Design & UI/UX</option>
+                                        <option value="data-science">Data Science & Analytics</option>
+                                        <option value="mobile-development">Mobile App Development</option>
+                                        <option value="cyber-security">Cyber Security</option>
+                                        <option value="career-counseling">Career Counseling</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="error-message" id="interestError">Please select a course/category interest</div>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label class="form-label" for="message">
+                                    Your Message <span class="required">*</span>
+                                </label>
+                                <textarea id="message" class="form-input" placeholder="Tell us about your requirements, educational background, and career goals. Feel free to ask any questions..." required></textarea>
+                                <div class="error-message" id="messageError">Please enter your message (minimum 20 characters)</div>
+                            </div>
+                            
+                            <div class="submit-btn-wrapper">
+                                <button type="submit" class="submit-btn">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Success Message (Hidden by default) -->
+                    <div id="successMessage" class="success-message">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Message Sent Successfully!</h3>
+                        <p>Thank you for reaching out to SkillPoint India.</p>
+                        <p>Our team will contact you within 24 hours.</p>
+                        
+                        <div class="reference-id">
+                            Reference ID: <span id="referenceId">SPI-2024-001</span>
+                        </div>
+                        
+                        <p>You can also reach us directly:</p>
+                        
+                        <div class="success-buttons">
+                            <a href="tel:+919876543210" class="btn-outline">
+                                <i class="fas fa-phone"></i> Call Now
+                            </a>
+                            <a href="https://wa.me/919876543210" target="_blank" class="btn-outline">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <button onclick="resetForm()" class="btn-outline">
+                                <i class="fas fa-plus"></i> New Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Hours Section -->
+    <section class="hours-section">
+        <div class="container">
+            <h2 class="section-title">Office Hours</h2>
+            <p style="text-align: center; color: #718096; max-width: 800px; margin: 0 auto 50px; font-size: 1.1rem;">
+                We're available to assist you during these hours. For urgent matters, you can always reach us on WhatsApp.
+            </p>
+            
+            <div class="hours-grid">
+                <div class="hour-card">
+                    <i class="fas fa-calendar-day"></i>
+                    <h4>Weekdays</h4>
+                    <p>Monday - Friday</p>
+                    <p><strong>9:00 AM - 8:00 PM</strong></p>
+                </div>
+                
+                <div class="hour-card">
+                    <i class="fas fa-calendar-weekend"></i>
+                    <h4>Weekends</h4>
+                    <p>Saturday</p>
+                    <p><strong>9:00 AM - 6:00 PM</strong></p>
+                </div>
+                
+                <div class="hour-card">
+                    <i class="fas fa-sun"></i>
+                    <h4>Sunday</h4>
+                    <p>Special Hours</p>
+                    <p><strong>10:00 AM - 4:00 PM</strong></p>
+                </div>
+                
+                <div class="hour-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h4>Holiday Support</h4>
+                    <p>Available on WhatsApp</p>
+                    <p><strong>10:00 AM - 6:00 PM</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branches Section -->
+    <section class="branches-section" id="branches">
+        <div class="container">
+            <h2 class="section-title">Our Branches Across India</h2>
+            <p style="text-align: center; color: #718096; max-width: 800px; margin: 0 auto 50px; font-size: 1.1rem;">
+                Visit any of our conveniently located branches for personalized counseling and admissions assistance.
+            </p>
+            
+            <div class="branches-grid">
+                <div class="branch-card">
+                    <div class="branch-header">
+                        <h3><i class="fas fa-map-marker-alt"></i> Bangalore</h3>
+                        <div class="branch-badge">Head Office</div>
+                    </div>
+                    <div class="branch-content">
+                        <div class="branch-info">
+                            <p><i class="fas fa-location-dot"></i> 123, MG Road, Brigade Road Junction, Bangalore - 560001</p>
+                            <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                            <p><i class="fas fa-envelope"></i> bangalore@skillpointindia.com</p>
+                            <p><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 8:00 PM</p>
+                            <p><i class="fas fa-train"></i> Nearest Metro: MG Road Station</p>
+                        </div>
+                        <div class="branch-actions">
+                            <a href="tel:+919876543210" class="branch-btn primary">
+                                <i class="fas fa-phone"></i> Call
+                            </a>
+                            <a href="https://maps.google.com/?q=123+MG+Road+Bangalore" target="_blank" class="branch-btn secondary">
+                                <i class="fas fa-directions"></i> Directions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="branch-card">
+                    <div class="branch-header">
+                        <h3><i class="fas fa-map-marker-alt"></i> Mumbai</h3>
+                        <div class="branch-badge">Western Region</div>
+                    </div>
+                    <div class="branch-content">
+                        <div class="branch-info">
+                            <p><i class="fas fa-location-dot"></i> 456, Andheri East, Near Station, Mumbai - 400069</p>
+                            <p><i class="fas fa-phone"></i> +91 98765 43212</p>
+                            <p><i class="fas fa-envelope"></i> mumbai@skillpointindia.com</p>
+                            <p><i class="fas fa-clock"></i> Mon-Sat: 9:30 AM - 8:30 PM</p>
+                            <p><i class="fas fa-train"></i> Nearest: Andheri Railway Station</p>
+                        </div>
+                        <div class="branch-actions">
+                            <a href="tel:+919876543212" class="branch-btn primary">
+                                <i class="fas fa-phone"></i> Call
+                            </a>
+                            <a href="https://maps.google.com/?q=456+Andheri+East+Mumbai" target="_blank" class="branch-btn secondary">
+                                <i class="fas fa-directions"></i> Directions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="branch-card">
+                    <div class="branch-header">
+                        <h3><i class="fas fa-map-marker-alt"></i> Delhi</h3>
+                        <div class="branch-badge">Northern Region</div>
+                    </div>
+                    <div class="branch-content">
+                        <div class="branch-info">
+                            <p><i class="fas fa-location-dot"></i> 789, Connaught Place, Block F, Delhi - 110001</p>
+                            <p><i class="fas fa-phone"></i> +91 98765 43213</p>
+                            <p><i class="fas fa-envelope"></i> delhi@skillpointindia.com</p>
+                            <p><i class="fas fa-clock"></i> Mon-Sat: 10:00 AM - 7:00 PM</p>
+                            <p><i class="fas fa-train"></i> Nearest Metro: Rajiv Chowk</p>
+                        </div>
+                        <div class="branch-actions">
+                            <a href="tel:+919876543213" class="branch-btn primary">
+                                <i class="fas fa-phone"></i> Call
+                            </a>
+                            <a href="https://maps.google.com/?q=789+Connaught+Place+Delhi" target="_blank" class="branch-btn secondary">
+                                <i class="fas fa-directions"></i> Directions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section" id="map-section">
+        <div class="container">
+            <h2 class="section-title">Find Us on Map</h2>
+            <p style="text-align: center; color: #718096; max-width: 800px; margin: 0 auto 50px; font-size: 1.1rem;">
+                Visit our head office in Bangalore or use the directions to find your nearest branch.
+            </p>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div class="map-content">
+                        <h3><i class="fas fa-map-marked-alt"></i> Our Location</h3>
+                        <p>SkillPoint India Head Office, Bangalore</p>
+                        <p>123, MG Road, Brigade Road Junction</p>
+                        <p>Bangalore, Karnataka - 560001</p>
+                        
+                        <div class="map-buttons">
+                            <a href="https://maps.google.com/?q=123+MG+Road+Bangalore+Karnataka+560001" 
+                               target="_blank" class="map-btn primary">
+                                <i class="fas fa-directions"></i> Get Directions
+                            </a>
+                            <a href="#branches" class="map-btn secondary">
+                                <i class="fas fa-building"></i> All Branches
+                            </a>
+                        </div>
+                        
+                        <p style="margin-top: 25px; font-size: 0.9rem; opacity: 0.8;">
+                            <i class="fas fa-info-circle"></i> Add your Google Maps API key for interactive map
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p style="text-align: center; color: #718096; max-width: 800px; margin: 0 auto 50px; font-size: 1.1rem;">
+                Quick answers to common questions about contacting us and our services.
+            </p>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4><i class="fas fa-question-circle"></i> What is the best way to contact SkillPoint India?</h4>
+                    <p>For quick responses, use WhatsApp or call our helpline. For detailed queries, fill out the contact form above. We typically respond within 15 minutes on WhatsApp and 24 hours for emails.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4><i class="fas fa-question-circle"></i> Do you offer online counseling sessions?</h4>
+                    <p>Yes, we offer free online career counseling sessions via video call. Book a session through our contact form, and our career counselors will guide you in choosing the right course.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4><i class="fas fa-question-circle"></i> What are the admission requirements?</h4>
+                    <p>Requirements vary by course. Generally, you need a minimum of 10th pass for most courses. Specific requirements will be discussed during your counseling session.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4><i class="fas fa-question-circle"></i> Can I visit your office for counseling?</h4>
+                    <p>Absolutely! All our branches welcome walk-in counseling sessions. We recommend booking an appointment to ensure dedicated time with our counselors.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4><i class="fas fa-question-circle"></i> Do you provide EMI options for fees?</h4>
+                    <p>Yes, we offer flexible EMI options through our banking partners. Our admission counselors can provide detailed information about payment plans during your counseling session.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4><i class="fas fa-question-circle"></i> How quickly can I start a course?</h4>
+                    <p>New batches start every week. Once you complete the admission process, you can typically start within 3-7 days, depending on the course schedule.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" style="background: linear-gradient(135deg, #2E5BFF 0%, #1e4ae9 100%);">
+        <div class="container">
+            <h2 style="color: white; font-size: 2.5rem;">Ready to Transform Your Career?</h2>
+            <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.2rem; max-width: 800px; margin: 20px auto 40px;">
+                Take the first step towards a successful career. Contact us today for personalized guidance and enrollment assistance.
+            </p>
+            <div class="cta-buttons">
+                <a href="tel:+919876543210" class="btn-primary" style="background: white; color: #2E5BFF;">
+                    <i class="fas fa-phone"></i> Call Now
+                </a>
+                <a href="#contactFormWrapper" class="btn-secondary" style="border-color: white; color: white;">
+                    <i class="fas fa-envelope"></i> Send Message
+                </a>
+                <a href="courses.html" class="btn-secondary" style="border-color: white; color: white;">
+                    <i class="fas fa-book"></i> View Courses
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SkillPoint</span>India
+                    </a>
+                    <p>Empowering Indian youth with job-ready skills since 2015. Quality education with practical training.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">All Courses</a></li>
+                        <li><a href="portfolio.html">Our Trainers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Popular Courses</h3>
+                    <ul>
+                        <li><a href="category-detail.html?cat=web-dev">Full Stack Development</a></li>
+                        <li><a href="category-detail.html?cat=digital-marketing">Digital Marketing</a></li>
+                        <li><a href="category-detail.html?cat=accounting">Tally with GST</a></li>
+                        <li><a href="category-detail.html?cat=english">Spoken English</a></li>
+                        <li><a href="category-detail.html?cat=graphic-design">Graphic Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123, MG Road, Bangalore, Karnataka - 560001</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@skillpointindia.com</li>
+                        <li><i class="fab fa-whatsapp"></i> +91 98765 43210 (WhatsApp)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SkillPoint India. All rights reserved.</p>
+                <p>Designed and Developed by <a href="https://anrasolutions.com/" target="_blank">Anra Solutions Pvt Ltd</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+    <script>
+        // Enhanced Contact Form Validation and Submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            const contactFormWrapper = document.getElementById('contactFormWrapper');
+            const successMessage = document.getElementById('successMessage');
+            const formInputs = document.querySelectorAll('.form-input');
+            
+            // Initially hide success message
+            successMessage.style.display = 'none';
+            
+            // Real-time input validation
+            formInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    validateField(this);
+                });
+                
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+            });
+            
+            function validateField(field) {
+                const value = field.value.trim();
+                const fieldId = field.id;
+                const errorElement = document.getElementById(`${fieldId}Error`);
+                
+                // Clear previous error
+                field.classList.remove('error');
+                if (errorElement) errorElement.style.display = 'none';
+                
+                // Skip validation if field is not required and empty
+                if (!field.required && value === '') return true;
+                
+                let isValid = true;
+                let errorMessage = '';
+                
+                switch(fieldId) {
+                    case 'firstName':
+                    case 'lastName':
+                        if (value.length < 2) {
+                            errorMessage = 'Minimum 2 characters required';
+                            isValid = false;
+                        }
+                        break;
+                        
+                    case 'email':
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!emailRegex.test(value)) {
+                            errorMessage = 'Please enter a valid email address';
+                            isValid = false;
+                        }
+                        break;
+                        
+                    case 'phone':
+                        const phoneRegex = /^[6-9]\d{9}$/;
+                        const cleanPhone = value.replace(/\D/g, '');
+                        if (!phoneRegex.test(cleanPhone)) {
+                            errorMessage = 'Please enter a valid 10-digit Indian phone number';
+                            isValid = false;
+                        }
+                        break;
+                        
+                    case 'city':
+                        if (value.length < 2) {
+                            errorMessage = 'Please enter a valid city name';
+                            isValid = false;
+                        }
+                        break;
+                        
+                    case 'interest':
+                        if (value === '' && field.required) {
+                            errorMessage = 'Please select a course interest';
+                            isValid = false;
+                        }
+                        break;
+                        
+                    case 'message':
+                        if (value.length < 20) {
+                            errorMessage = 'Message must be at least 20 characters';
+                            isValid = false;
+                        }
+                        break;
+                }
+                
+                if (!isValid && errorElement) {
+                    field.classList.add('error');
+                    errorElement.textContent = errorMessage;
+                    errorElement.style.display = 'block';
+                }
+                
+                return isValid;
+            }
+            
+            // Phone number formatting
+            const phoneInput = document.getElementById('phone');
+            if (phoneInput) {
+                phoneInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    
+                    if (value.length > 10) {
+                        value = value.substring(0, 10);
+                    }
+                    
+                    if (value.length > 5) {
+                        value = value.replace(/(\d{5})(\d+)/, '$1 $2');
+                    }
+                    
+                    e.target.value = value;
+                });
+            }
+            
+            // Generate reference ID
+            function generateReferenceId() {
+                const date = new Date();
+                const timestamp = date.getTime().toString().slice(-6);
+                const randomNum = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+                return `SPI-${date.getFullYear()}${(date.getMonth() + 1).toString().padStart(2, '0')}-${timestamp}${randomNum}`;
+            }
+            
+            // Form submission handler
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // Validate all required fields
+                const requiredFields = contactForm.querySelectorAll('[required]');
+                requiredFields.forEach(field => {
+                    if (!validateField(field)) {
+                        isValid = false;
+                    }
+                });
+                
+                if (isValid) {
+                    // Show loading state
+                    const submitBtn = contactForm.querySelector('.submit-btn');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                    submitBtn.disabled = true;
+                    
+                    // Simulate API call
+                    setTimeout(() => {
+                        // Generate reference ID
+                        const referenceId = generateReferenceId();
+                        document.getElementById('referenceId').textContent = referenceId;
+                        
+                        // Collect form data
+                        const formData = {
+                            firstName: document.getElementById('firstName').value,
+                            lastName: document.getElementById('lastName').value,
+                            email: document.getElementById('email').value,
+                            phone: document.getElementById('phone').value.replace(/\D/g, ''),
+                            city: document.getElementById('city').value,
+                            education: document.getElementById('education').value,
+                            interest: document.getElementById('interest').value,
+                            message: document.getElementById('message').value,
+                            timestamp: new Date().toISOString(),
+                            referenceId: referenceId
+                        };
+                        
+                        // Show success message with animation
+                        contactFormWrapper.style.display = 'none';
+                        successMessage.style.display = 'block';
+                        
+                        // Reset button state
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        
+                        // Log form data (replace with actual API call)
+                        console.log('Contact form submitted:', formData);
+                        
+                        // Send to analytics (optional)
+                        if (typeof gtag !== 'undefined') {
+                            gtag('event', 'form_submit', {
+                                'event_category': 'Contact',
+                                'event_label': 'Contact Form Submission'
+                            });
+                        }
+                        
+                    }, 1500);
+                } else {
+                    // Scroll to first error
+                    const firstError = document.querySelector('.form-input.error');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        firstError.focus();
+                    }
+                }
+            });
+            
+            // Branch card hover effects
+            document.querySelectorAll('.branch-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // FAQ item animations
+            document.querySelectorAll('.faq-item').forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+        
+        // Function to reset form
+        function resetForm() {
+            const contactFormWrapper = document.getElementById('contactFormWrapper');
+            const successMessage = document.getElementById('successMessage');
+            const contactForm = document.getElementById('contactForm');
+            
+            // Reset form fields
+            contactForm.reset();
+            
+            // Reset error states
+            document.querySelectorAll('.form-input').forEach(input => {
+                input.classList.remove('error');
+            });
+            
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            // Show form again
+            contactFormWrapper.style.display = 'block';
+            successMessage.style.display = 'none';
+            
+            // Scroll to form
+            contactFormWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Focus on first input
+            document.getElementById('firstName').focus();
+        }
+        
+        // Smooth scroll for anchor links
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#') {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({ 
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Add click tracking for contact buttons
+            document.querySelectorAll('a[href^="tel:"], a[href*="whatsapp"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    console.log('Contact button clicked:', this.href);
+                    // Add analytics tracking here
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Categories - SkillPoint India</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .categories-page {
+            padding: 5rem 0;
+        }
+        
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            background: var(--light-color);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .all-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .category-detail-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .category-detail-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .course-count {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin: 1rem 0;
+        }
+        
+        .category-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 1.5rem 0;
+            padding: 1rem 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SkillPoint</span>India
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="categories.html" class="active">Categories</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#" class="btn-enroll">Enroll Now</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Explore Learning Categories</h1>
+            <p>Browse 50+ courses across 8 major categories</p>
+        </div>
+    </section>
+
+    <!-- Categories Filter -->
+    <section class="categories-page">
+        <div class="container">
+            <div class="category-filter">
+                <button class="filter-btn active" data-filter="all">All Categories</button>
+                <button class="filter-btn" data-filter="tech">Technology</button>
+                <button class="filter-btn" data-filter="business">Business</button>
+                <button class="filter-btn" data-filter="creative">Creative</button>
+                <button class="filter-btn" data-filter="language">Language</button>
+            </div>
+
+            <div class="all-categories-grid">
+                <!-- Web Development -->
+                <div class="category-detail-card" data-category="tech">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <div class="course-count">12 Courses Available</div>
+                    <p>Master frontend, backend, and full stack development with latest technologies</p>
+                    
+                    <div class="category-stats">
+                        <div class="stat">
+                            <div class="stat-number">3K+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">95%</div>
+                            <div class="stat-label">Placement</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.8</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                    
+                    <a href="category-detail.html?cat=web-dev" class="btn-primary">View Details</a>
+                </div>
+
+                <!-- Digital Marketing -->
+                <div class="category-detail-card" data-category="business">
+                    <div class="category-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Digital Marketing</h3>
+                    <div class="course-count">8 Courses Available</div>
+                    <p>Learn SEO, Social Media, Google Ads, Content Marketing & Analytics</p>
+                    
+                    <div class="category-stats">
+                        <div class="stat">
+                            <div class="stat-number">2.5K+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">90%</div>
+                            <div class="stat-label">Placement</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.7</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                    
+                    <a href="category-detail.html?cat=digital-marketing" class="btn-primary">View Details</a>
+                </div>
+
+                <!-- MS Office -->
+                <div class="category-detail-card" data-category="tech">
+                    <div class="category-icon">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <h3>MS Office</h3>
+                    <div class="course-count">6 Courses Available</div>
+                    <p>Master Excel, Word, PowerPoint, Outlook for office productivity</p>
+                    
+                    <div class="category-stats">
+                        <div class="stat">
+                            <div class="stat-number">4K+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">88%</div>
+                            <div class="stat-label">Placement</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.6</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                    
+                    <a href="category-detail.html?cat=ms-office" class="btn-primary">View Details</a>
+                </div>
+
+                <!-- English Speaking -->
+                <div class="category-detail-card" data-category="language">
+                    <div class="category-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>English Speaking</h3>
+                    <div class="course-count">5 Courses Available</div>
+                    <p>Improve spoken English, business communication, and interview skills</p>
+                    
+                    <div class="category-stats">
+                        <div class="stat">
+                            <div class="stat-number">3.2K+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">92%</div>
+                            <div class="stat-label">Placement</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.8</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                    
+                    <a href="category-detail.html?cat=english" class="btn-primary">View Details</a>
+                </div>
+
+                <!-- Accounting -->
+                <div class="category-detail-card" data-category="business">
+                    <div class="category-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Accounting</h3>
+                    <div class="course-count">7 Courses Available</div>
+                    <p>Tally, GST, Financial Accounting, Taxation, and Banking courses</p>
+                    
+                    <div class="category-stats">
+                        <div class="stat">
+                            <div class="stat-number">2.8K+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">94%</div>
+                            <div class="stat-label">Placement</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.7</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                    
+                    <a href="category-detail.html?cat=accounting" class="btn-primary">View Details</a>
+                </div>
+
+                <!-- Graphic Design -->
+                <div class="category-detail-card" data-category="creative">
+                    <div class="category-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Graphic Design</h3>
+                    <div class="course-count">9 Courses Available</div>
+                    <p>Photoshop, Illustrator, Canva, UI/UX Design, and Video Editing</p>
+                    
+                    <div class="category-stats">
+                        <div class="stat">
+                            <div class="stat-number">2.3K+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">91%</div>
+                            <div class="stat-label">Placement</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.6</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                    
+                    <a href="category-detail.html?cat=graphic-design" class="btn-primary">View Details</a>
+                </div>
+
+                <!-- Data Entry -->
+                <div class="category-detail-card" data-category="tech">
+                    <div class="category-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <h3>Data Entry</h3>
+                    <div class="course-count">4 Courses Available</div>
+                    <p>Learn data entry, typing, Excel formulas, and office automation</p>
+                    
+                    <div class="category-stats">
+                        <div class="stat">
+                            <div class="stat-number">1.8K+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">85%</div>
+                            <div class="stat-label">Placement</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.5</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                    
+                    <a href="category-detail.html?cat=data-entry" class="btn-primary">View Details</a>
+                </div>
+
+                <!-- Mobile App Development -->
+                <div class="category-detail-card" data-category="tech">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile App Development</h3>
+                    <div class="course-count">6 Courses Available</div>
+                    <p>Android, iOS, Flutter, React Native app development courses</p>
+                    
+                    <div class="category-stats">
+                        <div class="stat">
+                            <div class="stat-number">1.5K+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">93%</div>
+                            <div class="stat-label">Placement</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.7</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                    
+                    <a href="category-detail.html?cat=mobile-dev" class="btn-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SkillPoint</span>India
+                    </a>
+                    <p>Empowering Indian youth with job-ready skills since 2015. Quality education with practical training.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="categories.html">All Categories</a></li>
+                        <li><a href="portfolio.html">Our Trainers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Popular Courses</h3>
+                    <ul>
+                        <li><a href="#">Full Stack Development</a></li>
+                        <li><a href="#">Digital Marketing</a></li>
+                        <li><a href="#">Tally with GST</a></li>
+                        <li><a href="#">Spoken English</a></li>
+                        <li><a href="#">Graphic Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123, MG Road, Bangalore, Karnataka - 560001</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@skillpointindia.com</li>
+                        <li><i class="fab fa-whatsapp"></i> +91 98765 43210 (WhatsApp)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SkillPoint India. All rights reserved.</p>
+                <p>Designed and Developed by <a href="https://anrasolutions.com/" target="_blank">Anra Solutions Pvt Ltd</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

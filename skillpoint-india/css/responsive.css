@@ -1,0 +1,281 @@
+/* Responsive Design Additions */
+@media (max-width: 1024px) {
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+    
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+    
+    .course-card-large {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Header adjustments */
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: var(--white);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 2rem 0;
+        gap: 0;
+        z-index: 999;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-menu li {
+        margin: 1rem 0;
+        width: 100%;
+    }
+    
+    .nav-menu a {
+        display: block;
+        padding: 1rem;
+    }
+    
+    .btn-enroll {
+        margin: 1rem auto;
+        width: 200px;
+    }
+    
+    /* Hero section */
+    .hero .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hero-buttons a {
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 1rem;
+    }
+    
+    /* Categories & Courses */
+    .categories-grid,
+    .courses-grid,
+    .testimonial-slider,
+    .all-categories-grid,
+    .all-courses-grid,
+    .projects-grid,
+    .certifications-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Section headers */
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    /* Portfolio adjustments */
+    .timeline:before {
+        left: 15px;
+    }
+    
+    .timeline-item {
+        padding-left: 40px;
+    }
+    
+    .timeline-year {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+    
+    /* Contact page */
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-col {
+        margin-bottom: 2rem;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .contact-info li {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    /* CTA buttons */
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-buttons a {
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 1rem;
+    }
+    
+    /* Course detail page */
+    .category-overview {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .learning-objectives ul {
+        columns: 1;
+    }
+    
+    .courses-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+    
+    .page-header h1 {
+        font-size: 2rem;
+    }
+    
+    .section-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .btn-primary,
+    .btn-secondary,
+    .btn-enroll-large {
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .category-detail-card,
+    .course-card,
+    .testimonial-card,
+    .section-card {
+        padding: 1rem;
+    }
+    
+    .course-price-large {
+        font-size: 1.5rem;
+    }
+    
+    /* Mobile optimizations */
+    .container {
+        padding: 0 15px;
+    }
+    
+    .hero {
+        padding: 3rem 0;
+    }
+    
+    .categories-section,
+    .featured-courses,
+    .why-choose-us,
+    .testimonials,
+    .cta-section {
+        padding: 3rem 0;
+    }
+    
+    /* Table adjustments */
+    .detail-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    /* Filter controls */
+    .filter-controls {
+        flex-direction: column;
+    }
+    
+    .filter-select {
+        width: 100%;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .header,
+    .footer,
+    .hamburger,
+    .btn-enroll,
+    .enquiry-form,
+    .contact-form,
+    .social-links {
+        display: none !important;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    a {
+        color: #000 !important;
+        text-decoration: none;
+    }
+    
+    .hero,
+    .page-header {
+        background: none !important;
+        color: #000 !important;
+        padding: 1rem 0 !important;
+    }
+    
+    .hero-content h1,
+    .page-header h1 {
+        color: #000 !important;
+        font-size: 18pt !important;
+    }
+    
+    .section-header h2 {
+        font-size: 16pt !important;
+    }
+    
+    .course-card,
+    .category-card,
+    .testimonial-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ddd;
+    }
+}

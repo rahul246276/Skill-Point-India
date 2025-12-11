@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - SkillPoint India | Empowering Youth with Skills</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* About Page Specific Styles */
+        .about-hero {
+            background: linear-gradient(rgba(46, 91, 255, 0.9), rgba(46, 91, 255, 0.8)), url('images/about-hero.jpg') center/cover;
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+        
+        .about-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .about-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+        
+        .stats-counter {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Our Story Section */
+        .our-story {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .story-content h2 {
+            color: #2D3748;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .story-content h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #2E5BFF, #00C9A7);
+            border-radius: 2px;
+        }
+        
+        .story-content p {
+            color: #4A5568;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .story-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .story-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s;
+        }
+        
+        .story-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Mission Vision Section */
+        .mission-vision {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        
+        .mv-card {
+            background: linear-gradient(135deg, #2E5BFF, #1e4ae9);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 300px;
+        }
+        
+        .mv-card:nth-child(2) {
+            background: linear-gradient(135deg, #00C9A7, #00a88a);
+        }
+        
+        .mv-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+        
+        .mv-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .mv-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+        
+        /* Our Values Section */
+        .our-values {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .value-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: #2E5BFF;
+            box-shadow: 0 20px 40px rgba(46, 91, 255, 0.1);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2E5BFF, #00C9A7);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 25px;
+        }
+        
+        .value-card h4 {
+            color: #2D3748;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .value-card p {
+            color: #718096;
+            line-height: 1.6;
+        }
+        
+        /* Team Section */
+        .team-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+        }
+        
+        .team-image {
+            height: 280px;
+            overflow: hidden;
+        }
+        
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .team-card:hover .team-image img {
+            transform: scale(1.1);
+        }
+        
+        .team-info {
+            padding: 30px;
+        }
+        
+        .team-info h3 {
+            color: #2D3748;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .team-role {
+            color: #2E5BFF;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .team-experience {
+            display: inline-block;
+            background: #E6F7F4;
+            color: #00C9A7;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .team-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .skill-tag {
+            background: #F7FAFC;
+            color: #4A5568;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+        
+        /* Founder Section */
+        .founder-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+        }
+        
+        .founder-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .founder-image {
+            height: 100%;
+            min-height: 500px;
+        }
+        
+        .founder-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .founder-content {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .founder-content h2 {
+            color: #2D3748;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .founder-title {
+            color: #2E5BFF;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .founder-title i {
+            font-size: 1.5rem;
+        }
+        
+        .founder-content p {
+            color: #4A5568;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .founder-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .highlight-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2E5BFF, #00C9A7);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        
+        .highlight-text h4 {
+            color: #2D3748;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .highlight-text p {
+            color: #718096;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .founder-card {
+                grid-template-columns: 1fr;
+            }
+            
+            .founder-image {
+                min-height: 400px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .stats-counter {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .story-grid,
+            .mv-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .story-image {
+                order: -1;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .about-hero {
+                padding: 100px 0 60px;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .founder-content {
+                padding: 40px 30px;
+            }
+            
+            .founder-highlights {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-counter {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .about-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .story-content h2,
+            .mv-card h3 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SkillPoint</span>India
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="courses.html" class="btn-enroll">Enroll Now</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>Empowering India's Youth Through Quality Skill Education</h1>
+            <p>Since 2015, we've been bridging the gap between academic education and industry requirements, transforming careers and lives across India.</p>
+            
+            <div class="stats-counter">
+                <div class="stat-box">
+                    <div class="stat-number" data-count="10000">10,000+</div>
+                    <div class="stat-label">Students Trained</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" data-count="95">95%</div>
+                    <div class="stat-label">Placement Rate</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" data-count="50">50+</div>
+                    <div class="stat-label">Courses Offered</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" data-count="8">8+</div>
+                    <div class="stat-label">Cities Across India</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="our-story">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-content">
+                    <h2>Our Journey: From Vision to Reality</h2>
+                    <p>Founded in 2015 by Arjun Mehta, SkillPoint India emerged from a simple observation: Indian graduates were academically qualified but lacked practical skills needed in the modern workplace. This realization sparked a mission to bridge the education-industry gap.</p>
+                    <p>What started as a small training center in Bangalore has grown into a nationwide educational institution with centers in 8 major cities. Our journey is marked by relentless dedication to quality education and student success.</p>
+                    <p>Today, we take pride in having transformed over 10,000 lives, with our alumni working in prestigious companies like TCS, Infosys, Wipro, Amazon, Flipkart, and numerous startups across India.</p>
+                    <p>Our approach combines industry-relevant curriculum, hands-on training, and personalized mentorship to ensure every student becomes job-ready.</p>
+                </div>
+                <div class="story-image">
+                    <img src="images/Skill Ponit India For Hero Section.jpeg" alt="SkillPoint India Journey">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Mission & Vision</h2>
+                <p>Guiding principles that drive our commitment to education</p>
+            </div>
+            
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To democratize quality skill education in India by making it accessible, affordable, and industry-relevant. We aim to equip every Indian youth with job-ready skills that empower them to build successful careers and contribute to national growth.</p>
+                </div>
+                
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>To become India's most trusted skill development partner, recognized for creating a skilled workforce that drives innovation, economic growth, and social development. We envision an India where every individual has access to quality education and employment opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section class="our-values">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Core Values</h2>
+                <p>The principles that define our approach to education</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h4>Student First</h4>
+                    <p>Every decision we make prioritizes student success and learning outcomes. We believe in personalized attention and customized learning paths.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4>Quality & Excellence</h4>
+                    <p>We maintain the highest standards in curriculum design, faculty selection, and training methodology to ensure exceptional learning experiences.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4>Innovation</h4>
+                    <p>We continuously evolve our teaching methods, curriculum, and technology to stay ahead of industry trends and provide cutting-edge education.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4>Integrity</h4>
+                    <p>We operate with transparency, honesty, and ethical practices in all our interactions with students, parents, and partners.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Inclusivity</h4>
+                    <p>We believe in making quality education accessible to all, regardless of background, location, or financial constraints.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Continuous Growth</h4>
+                    <p>We foster a culture of lifelong learning for both our students and faculty, encouraging constant improvement and skill enhancement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Expert Trainers</h2>
+                <p>Learn from industry veterans with real-world experience</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="images/Indian Man Image 4.jpg" alt="Rajesh Kumar">
+                    </div>
+                    <div class="team-info">
+                        <h3>Rajesh Kumar</h3>
+                        <div class="team-role">Senior Web Development Expert</div>
+                        <div class="team-experience">12+ Years Experience</div>
+                        <p>Former Senior Developer at Infosys, specializes in MERN Stack, React.js, and Node.js. Trained over 2,000 students in full-stack development.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="images/indian Woman Image 3.jpg" alt="Neha Sharma">
+                    </div>
+                    <div class="team-info">
+                        <h3>Neha Sharma</h3>
+                        <div class="team-role">Digital Marketing Head</div>
+                        <div class="team-experience">8+ Years Experience</div>
+                        <p>Ex-Marketing Manager at Flipkart, Google Certified Professional. Expert in SEO, Social Media Marketing, and Google Ads strategies.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">SEO</span>
+                            <span class="skill-tag">Google Ads</span>
+                            <span class="skill-tag">Social Media</span>
+                            <span class="skill-tag">Analytics</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="images/indian Man Image 3.jpg" alt="Vikram Singh">
+                    </div>
+                    <div class="team-info">
+                        <h3>Vikram Singh</h3>
+                        <div class="team-role">Accounting & Finance Expert</div>
+                        <div class="team-experience">15+ Years Experience</div>
+                        <p>Chartered Accountant with expertise in Tally, GST, and Financial Accounting. Has trained professionals from 500+ companies.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Tally</span>
+                            <span class="skill-tag">GST</span>
+                            <span class="skill-tag">Accounting</span>
+                            <span class="skill-tag">Taxation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="founder-section">
+        <div class="container">
+            <div class="founder-card">
+                <div class="founder-image">
+                    <img src="images/Indian Man Image 1.jpg" alt="Arjun Mehta - Founder">
+                </div>
+                <div class="founder-content">
+                    <h2>Arjun Mehta</h2>
+                    <div class="founder-title">
+                        <i class="fas fa-crown"></i>
+                        Founder & CEO, SkillPoint India
+                    </div>
+                    <p>With over 15 years of transformative experience in the education sector, Arjun Mehta has dedicated his career to revolutionizing skill development in India. His vision emerged from observing the critical gap between academic education and industry requirements.</p>
+                    <p>An alumnus of IIM Bangalore, Arjun began his career as a corporate trainer for multinational companies before identifying the need for structured skill education at scale. His leadership philosophy combines educational excellence with social impact.</p>
+                    
+                    <div class="founder-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="highlight-text">
+                                <h4>Education</h4>
+                                <p>MBA from IIM Bangalore, B.Ed from Delhi University</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="highlight-text">
+                                <h4>Experience</h4>
+                                <p>15+ years in education and skill development</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="highlight-text">
+                                <h4>Awards</h4>
+                                <p>National Education Excellence Award 2022</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="highlight-text">
+                                <h4>Impact</h4>
+                                <p>10,000+ students trained across India</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="portfolio.html" class="btn-primary" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 20px;">
+                        <i class="fas fa-user-tie"></i> View Full Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" style="background: linear-gradient(135deg, #2E5BFF 0%, #1e4ae9 100%);">
+        <div class="container">
+            <h2>Ready to Start Your Skill Journey?</h2>
+            <p>Join thousands of successful students who transformed their careers with SkillPoint India</p>
+            <div class="cta-buttons">
+                <a href="courses.html" class="btn-primary" style="background: white; color: #2E5BFF;">Explore Courses</a>
+                <a href="contact.html" class="btn-secondary" style="border-color: white; color: white;">Book Free Counseling</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SkillPoint</span>India
+                    </a>
+                    <p>Empowering Indian youth with job-ready skills since 2015. Quality education with practical training.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">All Courses</a></li>
+                        <li><a href="portfolio.html">Our Trainers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Popular Courses</h3>
+                    <ul>
+                        <li><a href="category-detail.html?cat=web-dev">Full Stack Development</a></li>
+                        <li><a href="category-detail.html?cat=digital-marketing">Digital Marketing</a></li>
+                        <li><a href="category-detail.html?cat=accounting">Tally with GST</a></li>
+                        <li><a href="category-detail.html?cat=english">Spoken English</a></li>
+                        <li><a href="category-detail.html?cat=graphic-design">Graphic Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123, MG Road, Bangalore, Karnataka - 560001</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@skillpointindia.com</li>
+                        <li><i class="fab fa-whatsapp"></i> +91 98765 43210 (WhatsApp)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SkillPoint India. All rights reserved.</p>
+                <p>Designed and Developed by <a href="https://anrasolutions.com/" target="_blank">Anra Solutions Pvt Ltd</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Animated Counter for Statistics
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200; // The lower the faster
+            
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-count');
+                    const count = +counter.innerText.replace('+', '').replace(',', '');
+                    const increment = target / speed;
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + increment).toLocaleString() + (counter.getAttribute('data-count') > 100 ? '+' : '');
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target.toLocaleString() + (counter.getAttribute('data-count') > 100 ? '+' : '');
+                    }
+                };
+                
+                // Start counter when element is in viewport
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCount();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(counter);
+            });
+            
+            // Smooth scroll for team cards
+            document.querySelectorAll('.team-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Founder card animation
+            const founderCard = document.querySelector('.founder-card');
+            const founderObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        founderCard.style.opacity = '1';
+                        founderCard.style.transform = 'translateY(0)';
+                        founderObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.2
+            });
+            
+            // Set initial state for animation
+            if (founderCard) {
+                founderCard.style.opacity = '0';
+                founderCard.style.transform = 'translateY(30px)';
+                founderCard.style.transition = 'all 0.8s ease';
+                founderObserver.observe(founderCard);
+            }
+            
+            // Value cards animation
+            const valueCards = document.querySelectorAll('.value-card');
+            const valueObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+                        valueObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            valueCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease';
+                valueObserver.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

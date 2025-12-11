@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development - SkillPoint India</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .category-detail {
+            padding: 3rem 0;
+        }
+        
+        .category-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1e4ae9 100%);
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .category-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .category-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .breadcrumb {
+            background: var(--light-color);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .breadcrumb a {
+            color: var(--gray-color);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary-color);
+        }
+        
+        .category-overview {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        
+        .learning-objectives {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 3rem;
+        }
+        
+        .learning-objectives ul {
+            list-style: none;
+            columns: 2;
+            margin-top: 1rem;
+        }
+        
+        .learning-objectives li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .learning-objectives li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .trainer-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .trainer-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            border: 5px solid var(--light-color);
+        }
+        
+        .trainer-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .course-details {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .courses-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .course-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .course-price {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+        
+        .enquiry-form {
+            background: var(--light-color);
+            padding: 3rem;
+            border-radius: var(--radius);
+            margin-top: 3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        @media (max-width: 768px) {
+            .category-overview {
+                grid-template-columns: 1fr;
+            }
+            
+            .learning-objectives ul {
+                columns: 1;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SkillPoint</span>India
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#" class="btn-enroll">Enroll Now</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a> &gt; 
+            <a href="categories.html">Categories</a> &gt; 
+            <span>Web Development</span>
+        </div>
+    </div>
+
+    <!-- Category Header -->
+    <section class="category-header">
+        <div class="container">
+            <h1>Web Development</h1>
+            <p>Master frontend, backend, and full stack development with latest technologies. Build real-world projects and become job-ready.</p>
+        </div>
+    </section>
+
+    <!-- Category Detail -->
+    <section class="category-detail">
+        <div class="container">
+            <div class="category-overview">
+                <div>
+                    <h2>Category Overview</h2>
+                    <p>Our Web Development category is designed to take you from beginner to professional developer. Learn HTML, CSS, JavaScript, React, Node.js, MongoDB and more. Build real projects and get job-ready.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number">3,250+</div>
+                            <div class="stat-label">Students Trained</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">95%</div>
+                            <div class="stat-label">Placement Rate</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Courses</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">4.8/5</div>
+                            <div class="stat-label">Average Rating</div>
+                        </div>
+                    </div>
+                    
+                    <div class="learning-objectives">
+                        <h3>What You Will Learn</h3>
+                        <ul>
+                            <li>HTML5, CSS3, JavaScript ES6+</li>
+                            <li>React.js & Redux for frontend</li>
+                            <li>Node.js & Express for backend</li>
+                            <li>MongoDB & MySQL databases</li>
+                            <li>REST APIs & Microservices</li>
+                            <li>Git, GitHub & Deployment</li>
+                            <li>Responsive Web Design</li>
+                            <li>Web Security & Performance</li>
+                            <li>Agile Development</li>
+                            <li>Real Project Development</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="trainer-card">
+                    <h3>Lead Trainer</h3>
+                    <div class="trainer-photo">
+                        <img src="images/trainer1.jpg" alt="Rajesh Kumar">
+                    </div>
+                    <h4>Rajesh Kumar</h4>
+                    <p class="title">Senior Web Developer</p>
+                    <p>12+ Years Experience</p>
+                    <p>Former Senior Developer at Infosys</p>
+                    <p>MERN Stack Specialist</p>
+                    <div class="trainer-skills">
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-details">
+                <h3>Course Details</h3>
+                <div class="detail-row">
+                    <span>Duration</span>
+                    <strong>3-6 Months (Flexible)</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Mode</span>
+                    <strong>Online & Offline (Bangalore)</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Schedule</span>
+                    <strong>Weekdays & Weekend Batches</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Projects</span>
+                    <strong>5+ Real Projects</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Certification</span>
+                    <strong>Industry Recognized</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Placement</span>
+                    <strong>100% Assistance</strong>
+                </div>
+            </div>
+            
+            <div class="section-header">
+                <h2>Available Courses</h2>
+                <p>Choose the course that fits your career goals</p>
+            </div>
+            
+            <div class="courses-list">
+                <div class="course-item">
+                    <h4>Frontend Development</h4>
+                    <p>Master HTML, CSS, JavaScript, React.js</p>
+                    <div class="course-price">₹18,000</div>
+                    <p><i class="far fa-clock"></i> 2 Months</p>
+                    <a href="#" class="btn-primary btn-block">Enroll Now</a>
+                </div>
+                
+                <div class="course-item">
+                    <h4>Full Stack Development</h4>
+                    <p>Complete MERN Stack with 5 projects</p>
+                    <div class="course-price">₹35,000</div>
+                    <p><i class="far fa-clock"></i> 4 Months</p>
+                    <a href="#" class="btn-primary btn-block">Enroll Now</a>
+                </div>
+                
+                <div class="course-item">
+                    <h4>JavaScript Mastery</h4>
+                    <p>Advanced JavaScript & React.js</p>
+                    <div class="course-price">₹15,000</div>
+                    <p><i class="far fa-clock"></i> 1.5 Months</p>
+                    <a href="#" class="btn-primary btn-block">Enroll Now</a>
+                </div>
+                
+                <div class="course-item">
+                    <h4>Node.js Backend</h4>
+                    <p>API Development with Node & Express</p>
+                    <div class="course-price">₹20,000</div>
+                    <p><i class="far fa-clock"></i> 2 Months</p>
+                    <a href="#" class="btn-primary btn-block">Enroll Now</a>
+                </div>
+            </div>
+            
+            <div class="enquiry-form">
+                <h3>Enquire About This Category</h3>
+                <form id="categoryEnquiryForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="course">Select Course Interest</label>
+                        <select id="course" name="course">
+                            <option value="">Select a course</option>
+                            <option value="frontend">Frontend Development</option>
+                            <option value="fullstack">Full Stack Development</option>
+                            <option value="javascript">JavaScript Mastery</option>
+                            <option value="nodejs">Node.js Backend</option>
+                            <option value="all">All Web Development Courses</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your background and goals..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Submit Enquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SkillPoint</span>India
+                    </a>
+                    <p>Empowering Indian youth with job-ready skills since 2015. Quality education with practical training.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="categories.html">All Categories</a></li>
+                        <li><a href="portfolio.html">Our Trainers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Popular Courses</h3>
+                    <ul>
+                        <li><a href="#">Full Stack Development</a></li>
+                        <li><a href="#">Digital Marketing</a></li>
+                        <li><a href="#">Tally with GST</a></li>
+                        <li><a href="#">Spoken English</a></li>
+                        <li><a href="#">Graphic Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123, MG Road, Bangalore, Karnataka - 560001</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@skillpointindia.com</li>
+                        <li><i class="fab fa-whatsapp"></i> +91 98765 43210 (WhatsApp)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SkillPoint India. All rights reserved.</p>
+                <p>Designed and Developed by <a href="https://anrasolutions.com/" target="_blank">Anra Solutions Pvt Ltd</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Category enquiry form
+        const enquiryForm = document.getElementById('categoryEnquiryForm');
+        if (enquiryForm) {
+            enquiryForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const course = document.getElementById('course').value;
+                
+                if (!name || !email || !phone || !course) {
+                    alert('Please fill all required fields');
+                    return;
+                }
+                
+                alert('Thank you! Your enquiry has been submitted. We will contact you within 24 hours.');
+                enquiryForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
